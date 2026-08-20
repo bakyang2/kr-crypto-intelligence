@@ -1420,6 +1420,7 @@ app.include_router(x402watch_feed_router)
 # recognise paid routes + auth modes. Pure additive metadata — x402 clients
 # ignore unknown OpenAPI fields, so existing flows are unaffected.
 from fastapi.openapi.utils import get_openapi as _agentcash_get_openapi
+from kr_prices_openapi import apply_kr_prices_200_schema
 
 PAID_ENDPOINTS_PRICING = {
     "/api/v1/kimchi-premium": "0.002000",
@@ -1516,6 +1517,8 @@ def custom_openapi():
                     }
                 },
             }
+
+    apply_kr_prices_200_schema(openapi_schema)
 
     # Free endpoints — explicit auth-mode declaration so AgentCash discovery
     # doesn't emit L2/L3_AUTH_MODE_MISSING. `security: []` alone is the OpenAPI
